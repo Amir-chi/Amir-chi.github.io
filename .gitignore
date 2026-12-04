@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+
+# not part of the public site: personal photos, licensed reference/3D source files, local tooling
+photos/
+references/
+blender/*
+!blender/car.py
+animations/
+prototype/
+.agents/
+.claude/
+skills-lock.json
+public/models/avatar.glb
