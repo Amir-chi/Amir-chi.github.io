@@ -55,7 +55,18 @@ html, body { margin: 0; height: 100%; background: #f2a27a; overflow: hidden; fon
 .ending-grid ul:not(.chips) { padding-left: 18px; margin: 0; line-height: 1.7; font-size: 14px; }
 @keyframes fade { from { opacity: 0; } }
 @media (max-width: 640px) {
-  .panel { top: auto; bottom: 90px; right: 16px; transform: none; animation: none; }
+  /* project card → bottom sheet: full width, scrolls inside, actions pinned at the bottom */
+  .panel { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 74vh; transform: none; z-index: 10;
+    border-radius: 20px 20px 0 0; border-width: 1px 0 0; animation: sheet-in .3s ease-out; }
+  .panel-media { aspect-ratio: 2 / 1; }
+  .panel-body { padding: 12px 18px 0; }
+  .panel h2 { font-size: 24px; }
+  .panel p { font-size: 14px; line-height: 1.5; }
+  .panel-hl { margin: 10px 0; gap: 6px; }
+  .panel-hl li { font-size: 13px; }
+  .panel-actions { position: sticky; bottom: 0; margin: 12px -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: #1d1424; border-top: 1px solid #ffffff14; }
+  .panel-actions a, .panel-actions button { padding: 10px 14px; }
+  body:has(.panel) .stick, body:has(.panel) .brake-btn, body:has(.panel) .gauge { display: none; }
   .minimap { width: 112px; height: 112px; }
   .progress { max-width: calc(100vw - 150px); }
 }
@@ -145,3 +156,4 @@ body:has(.sunset) .hud, body:has(.sunset) .gauge { display: none; }
   .gauge .readout { min-width: 72px; font-size: 12px; }
 }
 canvas { touch-action: none; } /* finger drags turn the camera instead of scrolling/zooming the page */
+@keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
