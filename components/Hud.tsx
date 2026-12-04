@@ -52,7 +52,32 @@ export default function Hud() {
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
         </button>
       </div>
+      {phase === 'drive' && <Stick />}
       {phase === 'intro' && <PlayerCard progress={progress} loaded={loaded} />}
+    </>
+  );
+}
+
+// Phones: a thumb joystick (up/down = gas/reverse, sideways = steer) and a hold-to-brake button. Shown only on touch screens (CSS).
+function Stick() {
+  const knob = useRef<HTMLDivElement>(null);
+  const set = (x: number, y: number) => {
+    const r = Math.hypot(x, y), m = Math.min(1, 46 / (r || 1)); x *= m; y *= m;
+    knob.current!.style.transform = `translate(${x}px, ${y}px)`;
+    Object.assign(game.touch, { forward: y < -14, back: y > 22, left: x < -14, right: x > 14 });
+  };
+  const move = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const b = e.currentTarget.getBoundingClientRect();
+    set(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2);
+  };
+  const brake = (on: boolean) => () => { game.touch.brake = on; };
+  useEffect(() => () => { Object.assign(game.touch, { forward: false, back: false, left: false, right: false, brake: false }); }, []);
+  return (
+    <>
+      <div className="stick" aria-hidden onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }} onPointerMove={move}
+        onPointerUp={() => set(0, 0)} onPointerCancel={() => set(0, 0)}><div ref={knob} /></div>
+      <button className="brake-btn" aria-label="Handbrake" onPointerDown={brake(true)} onPointerUp={brake(false)} onPointerCancel={brake(false)} onPointerLeave={brake(false)}>BRAKE</button>
     </>
   );
 }

@@ -36,6 +36,7 @@ const tmp = { v: new THREE.Vector3(), t: new THREE.Vector3(), look: new THREE.Ve
 const CAM_BACK = 13, CAM_UP = 9.5; // chase camera: behind and above the car, turning lazily with it; mouse wheel zooms (game.zoom)
 const CAM_DIST = Math.hypot(CAM_BACK, CAM_UP), CAM_ELEV = Math.atan2(CAM_UP, CAM_BACK); // drag orbits around these
 const INTRO_OFFSET = new THREE.Vector3(-6.5, 2.4, 5), INTRO_LOOK = new THREE.Vector3(-1.3, 0.9, 0);
+const withTouch = (k: typeof NO_KEYS) => { const t = game.touch; return { ...k, forward: k.forward || t.forward, back: k.back || t.back, left: k.left || t.left, right: k.right || t.right, brake: k.brake || t.brake }; };
 const NO_KEYS = { forward: false, back: false, left: false, right: false, brake: false, reset: false };
 const Y = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(1, 0, 0);
 
@@ -124,7 +125,7 @@ export default function Car() {
   useBeforePhysicsStep((w) => {
     const v = vehicle.current, b = body.current;
     if (!v || !b) return;
-    const k = game.phase === 'drive' ? getKeys() : game.phase === 'sunset' ? autopilot() : NO_KEYS; // no driving before boarding; the sunset drives itself
+    const k = game.phase === 'drive' ? withTouch(getKeys() as unknown as typeof NO_KEYS) : game.phase === 'sunset' ? autopilot() : NO_KEYS; // no driving before boarding; the sunset drives itself
     if (game.phase === 'sunset') { // arriving hot: bleed speed off so it can't slide into the sea
       const lv = b.linvel(), h = Math.hypot(lv.x, lv.z);
       if (h > 5) b.setLinvel({ x: (lv.x / h) * Math.max(5, h * 0.9), y: lv.y, z: (lv.z / h) * Math.max(5, h * 0.9) }, true);
