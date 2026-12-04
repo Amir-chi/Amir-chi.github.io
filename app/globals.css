@@ -182,12 +182,26 @@ canvas { touch-action: none; } /* finger drags turn the camera instead of scroll
   .card-stats strong { font-size: 20px; }
   .card-stats span { font-size: 11px; }
   .card-go button { padding: 10px 24px; font-size: 15px; }
-  .panel { max-height: calc(100vh - 24px); top: 12px; transform: none; animation: none; }
-  .panel-media { aspect-ratio: 5 / 2; }
-  .panel { width: min(520px, 62vw); }
-  .panel h2 { font-size: 22px; }
-  .panel p { font-size: 13px; }
-  .panel-actions { position: sticky; bottom: 0; margin: 10px -24px 0; padding: 10px 24px; background: #1d1424; border-top: 1px solid #ffffff14; }
   .minimap { width: 112px; height: 112px; }
 }
 @media (pointer: coarse) { .card-hint { display: none; } }
+/* phones: the project card is a short summary that fits without scrolling — the long description and tech chips are
+   desktop-only (Docs/Live links carry the detail) */
+@media (max-width: 640px), (max-height: 500px) {
+  .panel-body > p:not(.panel-tag), .panel .chips { display: none; }
+  .panel-hl { margin: 8px 0 0; }
+}
+@media (max-height: 500px) {
+  /* landscape: screenshot on the left, summary on the right, inside the visible (dynamic) viewport */
+  .panel { display: grid; grid-template-columns: 38% 1fr; top: 8px; right: 8px; bottom: auto; width: min(700px, calc(100vw - 200px));
+    max-height: calc(100dvh - 16px); transform: none; animation: none; overflow: hidden; }
+  .panel-media { aspect-ratio: auto; height: 100%; border-radius: 20px 0 0 20px; }
+  .panel-media::after { box-shadow: inset -40px 0 40px -20px #1d1424; }
+  .panel-body { padding: 12px 16px; display: flex; flex-direction: column; overflow: hidden; }
+  .panel h2 { font-size: 20px; margin: 2px 0 0; }
+  .panel-tag { font-size: 13px !important; margin: 0; }
+  .panel-hl li { font-size: 12.5px; line-height: 1.35; }
+  .panel-actions { margin-top: auto; padding-top: 10px; }
+  .panel-actions a, .panel-actions button { padding: 7px 14px; font-size: 13px; }
+}
+@media (max-width: 640px) { .panel { max-height: 80dvh; } }
