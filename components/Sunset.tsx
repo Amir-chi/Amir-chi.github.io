@@ -112,7 +112,7 @@ export default function Sunset() {
       // floats a few metres ahead of the car on the way to the beach, nudging forward like a sat-nav arrow
       const yaw = Math.atan2(SUNSET_RING[0] - game.car.x, SUNSET_RING[1] - game.car.z), ahead = 4.5 + Math.sin(clock.elapsedTime * 3) * 0.5;
       const ax = game.car.x + Math.sin(yaw) * ahead, az = game.car.z + Math.cos(yaw) * ahead;
-      arrow.current!.position.set(ax, Math.max(heightAt(ax, az), heightAt(game.car.x, game.car.z)) + 2.2 + Math.sin(clock.elapsedTime * 2.5) * 0.15, az);
+      arrow.current!.position.set(ax, Math.max(heightAt(ax, az), game.car.y) + 2.2 + Math.sin(clock.elapsedTime * 2.5) * 0.15, az);
       arrow.current!.rotation.y = yaw;
     }
   });

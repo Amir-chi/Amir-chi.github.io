@@ -10,6 +10,7 @@ import { ABOUT, DRIVER_NO, PROJECTS } from '@/lib/content';
 export default function Hud() {
   const gear = useRef<HTMLSpanElement>(null), kmh = useRef<HTMLSpanElement>(null), bar = useRef<HTMLDivElement>(null);
   const [muted, setMuted] = useState(false);
+  const [rotOk, setRotOk] = useState(false); // phones in portrait get a "rotate me" screen (CSS decides when it shows)
   const phase = usePhase();
   const { progress, active } = useProgress();
   const loaded = progress >= 100 && !active, ready = useRef(false);
@@ -48,6 +49,7 @@ export default function Hud() {
         <button onClick={() => setMuted(toggleMute())} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? '🔇' : '🔊'}</button>
       </div>
       {phase === 'drive' && <Stick />}
+      {!rotOk && phase !== 'sunset' && <div className="rotate" role="dialog" aria-labelledby="rotate-t"><div className="rotate-phone" aria-hidden /><p id="rotate-t">Turn your phone sideways</p><small>The island plays best in landscape.</small><button onClick={() => setRotOk(true)}>Continue in portrait</button></div>}
       {phase === 'intro' && <PlayerCard progress={progress} loaded={loaded} />}
     </>
   );

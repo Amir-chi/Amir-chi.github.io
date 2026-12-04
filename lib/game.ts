@@ -11,7 +11,7 @@ export const game = {
   open: null as string | null,      // project panel currently shown
   visited: new Set<string>(),
   discovered: new Set<string>(),   // zones seen up close (shown on the minimap)
-  car: { x: 0, z: 6, yaw: 0 },     // written by Car every frame (minimap, booth triggers)
+  car: { x: 0, y: 0, z: 6, yaw: 0 },     // written by Car every frame (minimap, booth triggers)
   teleport: null as null | { x: number; z: number; yaw: number }, // Car consumes this on its next physics step
   zoom: 1,                         // camera distance factor (mouse wheel)
   look: { yaw: 0, pitch: 0, held: false, idle: 0 }, // free-look offset around the car (mouse or finger drag on the scene)

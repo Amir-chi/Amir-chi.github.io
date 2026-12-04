@@ -251,7 +251,7 @@ export default function Car() {
     const lin = body.current!.linvel();
     tmp.v.set(lin.x, 0, lin.z).multiplyScalar(0.3).clampLength(0, 12);
     const intro = game.phase === 'intro';
-    game.car.x = tmp.t.x; game.car.z = tmp.t.z;
+    game.car.x = tmp.t.x; game.car.y = tmp.t.y; game.car.z = tmp.t.z;
     c.getWorldDirection(tmp.v); game.car.yaw = Math.atan2(tmp.v.x, tmp.v.z);
     tmp.look.copy(tmp.t).add(intro ? INTRO_LOOK : tmp.v);
     lookAt.current.lerp(tmp.look, 1 - Math.exp(-5 * dt));
