@@ -3,6 +3,7 @@ export type Project = {
   id: string; title: string; tagline: string; color: string;
   description: string; tech: string[]; links: { label: string; href: string }[];
   highlights: string[]; images: { src: string; alt: string }[];
+  status?: string; // e.g. 'Not released': shown as a badge next to the title
 };
 
 const ALL: Project[] = [
@@ -39,7 +40,7 @@ const ALL: Project[] = [
     images: [{ src: '/projects/smarthome-1.jpg', alt: 'ESP32-CAM board driving the web dashboard lamps' }, { src: '/projects/smarthome-2.jpg', alt: 'The real ESP32-CAM board next to the live dashboard' }],
   },
   {
-    id: 'kiosk', title: 'Campus Kiosk', tagline: 'University of Isfahan info kiosk', color: '#3d8bb8',
+    id: 'kiosk', title: 'Campus Kiosk', tagline: 'University of Isfahan info kiosk', color: '#3d8bb8', status: 'Not released',
     description: 'A locked-down information kiosk: staff and department search, live class schedules, academic calendar, campus map with routing and QR hand-off, and a Gemini assistant with an offline fallback.',
     tech: ['FastAPI', 'SQLite', 'Leaflet', 'Gemini', 'Debian kiosk'],
     links: [],

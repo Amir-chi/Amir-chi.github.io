@@ -171,7 +171,7 @@ export default function Site() {
         <h2>Selected Projects</h2>
         {[...PROJECTS, MORE].map((p) => (
           <div key={p.id}>
-            <p className="cv-row"><b>{p.title === 'More on GitHub' ? 'Social Network, BitTorrent and WHOIS' : p.title}</b><span>{p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</span></p>
+            <p className="cv-row"><b>{p.title === 'More on GitHub' ? 'Social Network, BitTorrent and WHOIS' : p.title}{p.status && <i> ({p.status.toLowerCase()})</i>}</b><span>{p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</span></p>
             <p>{p.description}</p>
           </div>
         ))}

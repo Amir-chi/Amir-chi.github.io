@@ -205,3 +205,5 @@ canvas { touch-action: none; } /* finger drags turn the camera instead of scroll
   .panel-actions a, .panel-actions button { padding: 7px 14px; font-size: 13px; }
 }
 @media (max-width: 640px) { .panel { max-height: 80dvh; } }
+.badge { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; color: #ffb000;
+  font: 700 11px/1.2 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }

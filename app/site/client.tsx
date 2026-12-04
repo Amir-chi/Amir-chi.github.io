@@ -22,7 +22,7 @@ export function ProjectGrid({ projects, more }: { projects: Project[]; more: Pro
               <span className="rs-livery-no" aria-hidden>#{String(i + 1).padStart(2, '0')}</span>
               {p.images[0] && <img src={p.images[0].src} alt="" loading="lazy" />}
               <span className="rs-livery-body">
-                <strong>{p.title}</strong>
+                <strong>{p.title}{p.status && <span className="badge">{p.status}</span>}</strong>
                 <span>{p.tagline}</span>
                 <span className="rs-chips">{p.tech.slice(0, 4).map((t) => <i key={t}>{t}</i>)}</span>
               </span>

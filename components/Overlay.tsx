@@ -67,7 +67,7 @@ function Panel({ id }: { id: string }) {
       )}
       <div className="panel-body">
         <div className="panel-num">{i < 0 ? 'Bonus · you finished the tour' : `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`}</div>
-        <h2 id="panel-title">{p.title}</h2>
+        <h2 id="panel-title">{p.title}{p.status && <span className="badge">{p.status}</span>}</h2>
         <p className="panel-tag">{p.tagline}</p>
         <p>{p.description}</p>
         <ul className="panel-hl">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
