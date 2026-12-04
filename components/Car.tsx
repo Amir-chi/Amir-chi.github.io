@@ -69,10 +69,10 @@ export default function Car() {
   const [, getKeys] = useKeyboardControls();
   useEffect(() => {
     const wheel = (e: WheelEvent) => { game.zoom = THREE.MathUtils.clamp(game.zoom * (1 + e.deltaY * 0.0012), 0.55, 1.8); };
-    // free look: drag on the scene with the mouse (any button), or with a finger while the eye button is on
+    // free look: drag on the scene with the mouse (any button), or with a finger (the joystick isn't the canvas, so the two never clash)
     let last: { x: number; y: number; id: number } | null = null;
     const down = (e: PointerEvent) => {
-      if ((e.target as HTMLElement).tagName !== 'CANVAS' || (e.pointerType === 'touch' && !game.lookMode)) return;
+      if ((e.target as HTMLElement).tagName !== 'CANVAS') return;
       last = { x: e.clientX, y: e.clientY, id: e.pointerId }; game.look.held = true;
     };
     const move = (e: PointerEvent) => {
@@ -264,9 +264,9 @@ export default function Car() {
     }
     if (game.teleport || intro) camYaw.current = game.car.yaw;
     const k = game.zoom * (1 + fast * 0.25), L = game.look;
-    // free-look offset eases back behind the car a couple of seconds after letting go, once it's driving (eye mode keeps it)
+    // free-look offset eases back behind the car a couple of seconds after letting go, once it's driving 
     L.idle += dt;
-    if (!L.held && !game.lookMode && L.idle > 2 && Math.abs(carState.speed) > 3) {
+    if (!L.held && L.idle > 2 && Math.abs(carState.speed) > 3) {
       const f = 1 - Math.exp(-1.2 * dt);
       L.yaw = Math.atan2(Math.sin(L.yaw), Math.cos(L.yaw)) * (1 - f); L.pitch *= 1 - f;
     }

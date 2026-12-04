@@ -103,9 +103,6 @@ html, body { margin: 0; height: 100%; background: #f2a27a; overflow: hidden; fon
 @keyframes info-in { from { opacity: 0; transform: translateX(30px); } }
 @media (max-width: 700px) { .card-intro { place-items: start center; overflow-y: auto; } .card { flex-direction: column; text-align: center; } .card-photo { width: min(40vw, 30vh); } .card-load { margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { .card-intro, .card-intro * , .card-stripes::after { animation: none !important; } }
-.gauge .eye { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; }
-.gauge .eye[aria-pressed='true'] { background: #ff7a3d; color: #1d1424; }
-@media (pointer: fine) { .gauge .eye { display: none; } }
 
 /* end of tour: beach guidance + sunset cutscene */
 .mm-beach.pulse circle { animation: mm-pulse 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -116,7 +113,7 @@ html, body { margin: 0; height: 100%; background: #f2a27a; overflow: hidden; fon
 .card-skip { color: inherit; opacity: .8; font-size: 14px; }
 .card-hint { flex-basis: 100%; }
 @media (max-width: 700px) { .card-go { justify-content: center; } .card-stats { grid-template-columns: 1fr 1fr; } }
-body:has(.card-intro) .hud, body:has(.card-intro) .gauge, body:has(.card-intro) .eye { display: none; }
+body:has(.card-intro) .hud, body:has(.card-intro) .gauge { display: none; }
 .card-skip:hover { opacity: 1; }
 .sunset { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 .sunset .bars::before, .sunset .bars::after { content: ''; position: absolute; left: 0; right: 0; height: 11vh; background: #000; animation: bars-in 1.6s ease-out both; }
@@ -147,3 +144,4 @@ body:has(.sunset) .hud, body:has(.sunset) .gauge { display: none; }
   .gauge .gear { font-size: 24px; }
   .gauge .readout { min-width: 72px; font-size: 12px; }
 }
+canvas { touch-action: none; } /* finger drags turn the camera instead of scrolling/zooming the page */

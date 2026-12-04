@@ -14,9 +14,8 @@ export const game = {
   car: { x: 0, z: 6, yaw: 0 },     // written by Car every frame (minimap, booth triggers)
   teleport: null as null | { x: number; z: number; yaw: number }, // Car consumes this on its next physics step
   zoom: 1,                         // camera distance factor (mouse wheel)
-  look: { yaw: 0, pitch: 0, held: false, idle: 0 }, // free-look offset around the car (mouse drag / eye mode on touch)
+  look: { yaw: 0, pitch: 0, held: false, idle: 0 }, // free-look offset around the car (mouse or finger drag on the scene)
   touch: { forward: false, back: false, left: false, right: false, brake: false }, // on-screen joystick + brake (phones)
-  lookMode: false,                 // touch: eye button on → one-finger drag turns the camera
   goBeach: false,                  // tour finished: guide the player to the palm beach
   dusk: 0,                         // 0 day → 1 sunset (cutscene)
   rev: 0,

@@ -10,7 +10,6 @@ import { ABOUT, DRIVER_NO, PROJECTS } from '@/lib/content';
 export default function Hud() {
   const gear = useRef<HTMLSpanElement>(null), kmh = useRef<HTMLSpanElement>(null), bar = useRef<HTMLDivElement>(null);
   const [muted, setMuted] = useState(false);
-  const [look, setLook] = useState(false);
   const phase = usePhase();
   const { progress, active } = useProgress();
   const loaded = progress >= 100 && !active, ready = useRef(false);
@@ -47,10 +46,6 @@ export default function Hud() {
           <div className="rpm"><div ref={bar} /></div>
         </div>
         <button onClick={() => setMuted(toggleMute())} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? '🔇' : '🔊'}</button>
-        <button className="eye" aria-pressed={look} aria-label={look ? 'Stop looking around' : 'Look around'} title="Drag to look around"
-          onClick={() => { game.lookMode = !look; if (look) { game.look.yaw = 0; game.look.pitch = 0; } setLook(!look); }}>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
-        </button>
       </div>
       {phase === 'drive' && <Stick />}
       {phase === 'intro' && <PlayerCard progress={progress} loaded={loaded} />}
